@@ -1,61 +1,119 @@
-import './globals.css'
-import { Inter } from 'next/font/google'
-import Navbar from './navbar'
+import './globals.css';
+import { Inter, Oswald } from 'next/font/google';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import JsonLd from './components/JsonLd';
+import { site } from './lib/site';
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const oswald = Oswald({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-oswald', display: 'swap' });
 
-const siteUrl = 'https://arizonasignco.com'
+const description = `${site.name} designs, builds and installs custom signs, billboards, channel letters, monument signs and LED displays. Based in ${site.city}, ${site.region} since ${site.foundedYear}, serving Arizona, Nevada and California with sign installation and crane service.`;
 
 export const metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(site.url),
   title: {
-    default: 'Arizona Sign Company | Custom Signs & Crane Service',
-    template: '%s | Arizona Sign Company',
+    default: `${site.name} | Custom Signs, Installation & Crane Service in ${site.city}, ${site.region}`,
+    template: `%s | ${site.name}`,
   },
-  description: 'Arizona Sign Company has been crafting high-quality custom signs, billboards, channel letters, and LED displays since 1945. Serving Arizona, Nevada, and California with sign fabrication, installation, and crane services.',
+  description,
+  applicationName: site.name,
+  keywords: [
+    'sign company Kingman AZ',
+    'custom signs Arizona',
+    'business signs',
+    'channel letters',
+    'monument signs',
+    'pylon signs',
+    'billboards',
+    'LED signs',
+    'digital displays',
+    'LED retrofit',
+    'sign installation',
+    'crane service Kingman',
+    'Mohave County sign company',
+  ],
+  icons: { icon: '/tabLogo.jpg', apple: '/logo.jpg' },
   openGraph: {
     type: 'website',
-    siteName: 'Arizona Sign Company',
-    url: siteUrl,
-    title: 'Arizona Sign Company | Custom Signs & Crane Service',
-    description: 'Arizona Sign Company has been crafting high-quality custom signs, billboards, channel letters, and LED displays since 1945. Serving Arizona, Nevada, and California.',
-    images: [
-      {
-        url: '/fiveBelowResize.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Arizona Sign Company — Custom Signs & Crane Service',
-      },
-    ],
+    siteName: site.name,
+    locale: 'en_US',
+    url: site.url,
+    title: `${site.name} | Custom Signs & Crane Service`,
+    description,
+    images: [{ url: '/img/retail-storefront-sign.jpg', width: 1920, height: 1285, alt: `Storefront sign by ${site.name}` }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Arizona Sign Company | Custom Signs & Crane Service',
-    description: 'Custom signs, billboards, LED displays, installation, and crane services. Serving AZ, NV, and CA since 1945.',
-    images: ['/fiveBelowResize.jpg'],
+    title: `${site.name} | Custom Signs & Crane Service`,
+    description,
+    images: ['/img/retail-storefront-sign.jpg'],
   },
-  alternates: {
-    canonical: `${siteUrl}/`,
+  alternates: { canonical: `${site.url}/` },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: true },
+  themeColor: '#0b0b0d',
+};
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/logo.jpg`,
+  image: `${site.url}/fiveBelowResize.jpg`,
+  description,
+  foundingDate: String(site.foundedYear),
+  telephone: site.phone.e164,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: 'US',
   },
-  robots: {
-    index: true,
-    follow: true,
+  areaServed: site.statesServed.map((name) => ({ '@type': 'State', name })),
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.hours.schema.days,
+      opens: site.hours.schema.opens,
+      closes: site.hours.schema.closes,
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Signage Products & Services',
+    itemListElement: [
+      'Custom Sign Fabrication',
+      'Channel Letter Signs',
+      'Monument & Pylon Signs',
+      'Billboards',
+      'LED & Digital Displays',
+      'LED Lighting Retrofits',
+      'Sign Installation',
+      'Crane Service',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
   },
-}
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel='shortcut icon' href='/tabLogo.jpg'/>
-      </head>
-      <body
-        className={inter.className}
-        suppressHydrationWarning={true}
+    <html lang="en" className={`${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
+      <body className="font-sans" suppressHydrationWarning={true}>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-ink"
         >
-        <Navbar/>
-        {children}
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
+        <JsonLd data={localBusinessSchema} />
       </body>
     </html>
-  )
+  );
 }
