@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="lg:col-span-1">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.jpg" alt={`${site.name} logo`} width={48} height={48} className="h-12 w-12 rounded-lg" />
+            <img src="/logo.svg" alt={`${site.name} logo`} width={48} height={48} className="h-12 w-12 rounded-lg" />
             <p className="font-display text-xl font-semibold uppercase leading-tight text-white">
               Arizona Sign
               <br />

@@ -33,7 +33,7 @@ export const metadata = {
     'crane service Kingman',
     'Mohave County sign company',
   ],
-  icons: { icon: '/tabLogo.jpg', apple: '/logo.jpg' },
+  icons: { icon: [{ url: '/logo.svg', type: 'image/svg+xml' }, { url: '/favicon-48.png', sizes: '48x48' }], apple: '/logo-180.png' },
   openGraph: {
     type: 'website',
     siteName: site.name,
@@ -61,7 +61,7 @@ const localBusinessSchema = {
   '@id': `${site.url}/#business`,
   name: site.name,
   url: site.url,
-  logo: `${site.url}/logo.jpg`,
+  logo: `${site.url}/logo-512.png`,
   image: `${site.url}/fiveBelowResize.jpg`,
   description,
   foundingDate: String(site.foundedYear),

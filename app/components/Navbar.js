@@ -34,7 +34,7 @@ export default function Navbar() {
         <Link href="/" className="group flex items-center gap-3" aria-label={`${site.name} home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo.jpg"
+            src="/logo.svg"
             alt=""
             width={40}
             height={40}
